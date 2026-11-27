@@ -1,127 +1,125 @@
 # Unlimited TickTick - Windows
 
 > [!TIP]
-> You can also find a MacOS version of this patch in the [Unlimited TickTick - MacOS ](https://github.com/yazdipour/unlimited-ticktick-macos) repository.
+> 你还可以在 [Unlimited TickTick - MacOS ](https://github.com/yazdipour/unlimited-ticktick-macos) 仓库中找到 MacOS 版本的补丁。
 
 > [!TIP]
-> If you want to learn how you can do the same for Linux🐧/Electron version of the ticktick [follow instructions by the community.](https://github.com/yazdipour/unlimited-ticktick-windows/issues/12)
-> 
+> 如果你想了解如何为 Linux🐧/Electron 版本的 TickTick 实现同样的功能，[请参考社区的说明。](https://github.com/yazdipour/unlimited-ticktick-windows/issues/12)
 
-### Features
+### 功能特性
 
-- Calendar view
-- Widgets
-- Reminders
-- Themes
-- ⚠️ Unlimited Habits (Might not sync properly)
-- ⚠️ **Some features might not work if it is restricted on server side**
+- 日历视图
+- 小组件
+- 提醒
+- 主题
+- ⚠️ 无限习惯（可能无法正常同步）
+- ⚠️ **部分功能如果被服务器端限制，可能无法使用**
 
-## How to patch for yourself?
+## 如何自行打补丁？
 
-### Patch installer using GitHub Actions
+### 使用 GitHub Actions 打补丁安装包
 
 ![GitHub Actions](<GAction.png>)
 
-0. Fork this repository and enable Actions on your fork.
-1.  Open **Actions > Patch TickTick Installer > Run workflow**.
-3.  Download `TickTick-Patched-Installer` from the workflow artifacts, or `TickTick Unlimited.exe` from the new draft release.
+0. Fork 此仓库并在你的 fork 上启用 Actions。
+1. 打开 **Actions > Patch TickTick Installer > Run workflow**。
+2. 从工作流 artifacts 中下载 `TickTick-Patched-Installer`，或从新建的 draft release 中下载 `TickTick Unlimited.exe`。
 
-This separates workflow downloads the installer, extracts its payload without running setup, patches `TickTick.exe`, and builds a new installer. Before publishing, it extracts the result and checks every payload file against its SHA-256 hash. The existing executable-only workflow is unchanged.
+该工作流会单独下载安装包，在不运行安装程序的情况下提取其负载内容，对 `TickTick.exe` 打补丁，然后构建一个新的安装包。发布前，它会提取结果并根据 SHA-256 哈希校验每个负载文件。现有的仅可执行文件工作流保持不变。
 
 <details>
-<summary>Patch direct exe file using GitHub Actions</summary>
-### Patch direct exe file using GitHub Actions
+<summary>使用 GitHub Actions 直接对 exe 文件打补丁</summary>
+### 使用 GitHub Actions 直接对 exe 文件打补丁
 
-If you don't have a local .NET development environment set up, or just prefer to build the patched app in the cloud, you can use GitHub Actions to generate your own patched executable.
+如果你没有本地 .NET 开发环境，或者只是更倾向于在云端构建打过补丁的应用，你可以使用 GitHub Actions 生成自己的补丁可执行文件。
 
-1. **Fork this repository** using the fork button on the top right.
-2. Go to the **Actions** tab on your newly forked repository. If prompted, click the button to enable workflows.
-3. On the left sidebar under "All workflows", click on **Build Patched TickTick**.
-4. Click the **Run workflow** button on the right side.
-5. Provide a direct URL to your original `TickTick.exe` file
-    - **⚠️Installed exe from program file, not the installer**
-    - **⚠️ You can upload it to [filebin.net](https://filebin.net), or any other hosting service that gives a direct download link (e.g. not going to work with Google Drive)**
-    - **⚠️ You might need to rename the .exe part to .ANYTHING to upload it in those online services, the script will automatically rename it to exe.**
-7. Click **Run workflow** and wait for the build to finish.
-8. Go to the **Releases** section on the right side of your repository's main page. You will find a new **Draft release** containing your `TickTick_Patched.zip` file ready to download.
-9. Download the ZIP, extract the `TickTick_Patched.exe` file, and replace your original `TickTick.exe` located in your TickTick installation folder (usually `C:\Program Files (x86)\TickTick`).
+1. 点击右上角的 Fork 按钮 **Fork 此仓库**。
+2. 前往你新 fork 的仓库的 **Actions** 标签页。如果出现提示，点击按钮启用工作流。
+3. 在左侧边栏 “All workflows” 下，点击 **Build Patched TickTick**。
+4. 点击右侧的 **Run workflow** 按钮。
+5. 提供原始 `TickTick.exe` 文件的直接下载 URL
+    - **⚠️ 使用从 Program Files 安装的 exe，而不是安装程序**
+    - **⚠️ 你可以将其上传到 [filebin.net](https://filebin.net) 或任何其他提供直接下载链接的托管服务（例如 Google Drive 不行）**
+    - **⚠️ 你可能需要将 .exe 部分重命名为 .ANYTHING 才能上传到那些在线服务，脚本会自动将其重命名为 exe。**
+6. 点击 **Run workflow** 并等待构建完成。
+7. 前往仓库主页右侧的 **Releases** 区域。你会找到一个新建的 **Draft release**，其中包含可下载的 `TickTick_Patched.zip` 文件。
+8. 下载 ZIP，解压出 `TickTick_Patched.exe` 文件，并替换你 TickTick 安装文件夹中的原始 `TickTick.exe`（通常位于 `C:\Program Files (x86)\TickTick`）。
 </details>
 
-## Developers guide
+## 开发者指南
 
-### Patch Using .NET (Direct)
+### 使用 .NET 打补丁（直接方式）
 ```bash
-# Build and run
+# 构建并运行
 dotnet run -- "D:\TickTick.exe"
 
-# Or build then run
+# 或先构建再运行
 dotnet build
 dotnet bin/Debug/net8.0/TTPatcher.dll "D:\TickTick.exe"
 ```
 
-### Patch Using Docker
+### 使用 Docker 打补丁
 
-#### Build
+#### 构建
 ```bash
 docker build -t ttpatcher .
 
 docker run --rm -v "/path/to/directory:/data" ttpatcher "/data/TickTick.exe"
 ```
 
-### Patch Installer with script
+### 使用脚本为安装包打补丁
 
 ```powershell
-# Use your downloaded installer; the original file is never modified.
+# 使用你下载的安装程序；原始文件永远不会被修改。
 ./scripts/Build-PatchedInstaller.ps1 -InstallerPath ./tick_win_setup_release_x64_8215.exe
 
-# Or download the installer from a direct URL.
+# 或从直接 URL 下载安装程序。
 ./scripts/Build-PatchedInstaller.ps1 -InstallerUrl "https://example.com/ticktick-setup.exe"
 ```
 
-Output: `artifacts/installer/TickTick Unlimited.exe`. For subsequent runs, pass a fresh `-OutputDirectory`; existing installers are not overwritten. Working files stay in that directory for inspection and can be removed manually afterward. Repository-root `tick_win_setup*.exe` files and `artifacts/` are ignored by Git.
+输出：`artifacts/installer/TickTick Unlimited.exe`。后续运行时，请传入一个新的 `-OutputDirectory`；已存在的安装程序不会被覆盖。工作文件会保留在该目录中供检查，之后可以手动删除。仓库根目录的 `tick_win_setup*.exe` 文件和 `artifacts/` 已被 Git 忽略。
 
-Internet access is required even for local input: the script downloads checksum-pinned portable [Inno Unpacker](https://github.com/jrathlev/InnoUnpacker-Windows-GUI) and [Inno Setup 6.7.0](https://github.com/jrsoftware/issrc/releases/tag/is-6_7_0) tools. Neither tool is installed system-wide. The extractor supports Inno Setup through 6.7.3; unsupported formats or file-copy rules fail instead of producing a partial package. Duplicate file destinations are resolved in original installation order.
+即使使用本地输入也需要互联网连接：脚本会下载校验和锁定的便携版 [Inno Unpacker](https://github.com/jrathlev/InnoUnpacker-Windows-GUI) 和 [Inno Setup 6.7.0](https://github.com/jrsoftware/issrc/releases/tag/is-6_7_0) 工具。这两个工具都不会系统级安装。提取器支持 Inno Setup 至 6.7.3；不支持的格式或文件复制规则会直接失败，而不会生成不完整的包。重复的文件目标会按照原始安装顺序处理。
 
 > [!IMPORTANT]
-> This is a **new unsigned installer**, not the original signed setup. It targets Windows 10+ x64-compatible systems and installs per-user under `%LOCALAPPDATA%\Programs\TickTick Patched`, with its own uninstall entry and Start menu shortcut. Vendor setup code, protocol registration, startup tasks and prerequisite installation are not reproduced. Required app runtimes, including .NET Framework and WebView2, must already be available. It does not deliberately remove user data on uninstall, but the app still shares its normal data locations with an official installation. Close TickTick before installing or using this copy. App updates can replace the patch, and server-side restrictions remain.
+> 这是一个**新的未签名安装程序**，不是原始的已签名安装包。它面向 Windows 10+ x64 兼容系统，按用户安装到 `%LOCALAPPDATA%\Programs\TickTick Patched`，拥有自己的卸载条目和开始菜单快捷方式。厂商安装代码、协议注册、启动任务和 prerequisite 安装均未复现。所需的运行时（包括 .NET Framework 和 WebView2）必须已可用。它不会在卸载时故意删除用户数据，但应用仍与官方安装共享正常的数据位置。安装或使用此副本前请关闭 TickTick。应用更新可能会替换补丁，服务器端限制仍然存在。
 
+### 运行补丁程序的集成测试
 
-### Run integration test for the patcher
+**Test Patched TickTick Installer** 在每次分支推送、pull request 以及从 Actions 手动触发时运行。它会下载安装程序，运行完整的打包流水线，校验每个重新打包的负载哈希，并检查最终安装包中打过补丁的 getter。它不会安装或启动 TickTick，也不会创建 release。日志和生成的安装程序会作为 `installer-test-results` 上传，保留 7 天。
 
-**Test Patched TickTick Installer** runs on pushes to every branch, on pull requests, and manually from Actions. It downloads the installer, runs the complete packaging pipeline, checks every repacked payload hash, and inspects the patched getters inside the final installer. It does not install or launch TickTick, and it does not create releases. Logs and the generated installer are uploaded as `installer-test-results` for 7 days.
-
-01. Default test input: `https://download.ticktick.app/download/win64/tick_win_setup_release_x64_8215.exe`.
-02. To change the URL for automatic runs without editing code, set repository variable **`TICKTICK_TEST_INSTALLER_URL`** under **Settings > Secrets and variables > Actions > Variables**. A manual run can override it with the optional `installer_url` input. Priority: manual input, repository variable, default in `scripts/Test-PatchedInstaller.ps1`. A broken download fails the test; there is no silent fallback.
-03. To block PR merges, configure the target branch ruleset or branch protection to **require pull requests** and the **`Installer integration test`** status check. Run the workflow once if the check is not selectable yet. Enable **Require branches to be up to date before merging** to require a passing check against the latest target branch. Workflow triggers alone do not enforce merge restrictions; repository settings must be configured separately. Fork PRs may require workflow approval under the repository's Actions policy.
+01. 默认测试输入：`https://download.ticktick.app/download/win64/tick_win_setup_release_x64_8215.exe`。
+02. 要在不修改代码的情况下更改自动运行的 URL，请在 **Settings > Secrets and variables > Actions > Variables** 下设置仓库变量 **`TICKTICK_TEST_INSTALLER_URL`**。手动运行可以使用可选的 `installer_url` 输入覆盖它。优先级：手动输入、仓库变量、`scripts/Test-PatchedInstaller.ps1` 中的默认值。下载失败会导致测试失败；没有静默回退。
+03. 要阻止 PR 合并，请配置目标分支 ruleset 或分支保护，**要求 pull request** 以及 **`Installer integration test`** 状态检查。如果检查尚不可选，请先运行一次工作流。启用 **Require branches to be up to date before merging** 以要求针对最新目标分支通过检查。仅靠工作流触发器不会强制执行合并限制；仓库设置必须单独配置。Fork PR 可能需要根据仓库的 Actions 策略获得工作流批准。
 
 ```powershell
-# Full integration test using the default URL (or TICKTICK_TEST_INSTALLER_URL).
+# 使用默认 URL（或 TICKTICK_TEST_INSTALLER_URL）运行完整集成测试。
 ./scripts/Test-PatchedInstaller.ps1
 
-# Override the input for one local test run.
+# 为单次本地测试运行覆盖输入。
 ./scripts/Test-PatchedInstaller.ps1 -InstallerUrl "https://example.com/ticktick-setup.exe"
 ```
 
-### Learn how it was made
+### 了解它是如何制作的
 
-- Use dnSpy
-- Update these:
+- 使用 dnSpy
+- 更新以下内容：
 
 <details>
-<summary>Approach 1: UserModel Property Modification</summary>
+<summary>方案 1：UserModel 属性修改</summary>
 
 ```csharp
-// in ticktick_WPF.Models.UserModel
+// 在 ticktick_WPF.Models.UserModel 中
 proEndDate=>DateTime.MaxValue;
 pro=>true;
 ```
 </details>
 
 <details>
-<summary>Approach 2: LocalSettings and UserDao Modification</summary>
+<summary>方案 2：LocalSettings 和 UserDao 修改</summary>
 
 ```csharp
-// in ticktick_WPF.Resource.LocalSettings
+// 在 ticktick_WPF.Resource.LocalSettings 中
 public bool IsPro
 {
   get
@@ -130,13 +128,13 @@ public bool IsPro
   }
   set
   {
-    this.SettingsModel.IsPro = true; //force it to true
+    this.SettingsModel.IsPro = true; //强制设为 true
     this.OnPropertyChanged("IsPro");
   }
 }
 ```
 </details>
 
-## Disclaimer
+## 免责声明
 
-This repository is provided for informational and educational purposes only.
+此仓库仅供信息参考和教育目的提供。
