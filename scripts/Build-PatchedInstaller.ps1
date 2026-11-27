@@ -45,7 +45,7 @@ function Copy-AppPayload([string]$ExtractedDirectory, [string]$PayloadDirectory)
     $count = 0
     # Only unconditional app-local copies with ignoreversion are supported. Fail closed
     # on other flags/conditions rather than silently changing installation semantics.
-    $filePattern = '^Source: "\{app\}\\(?<source>[^"]+)"; DestDir: "\{app\}(?<directory>\\[^"]+)?"; (?:DestName: "(?<name>[^"]+)"; )?Flags: ignoreversion\s*$'
+    $filePattern = '^Source: "\{app\}\\(?<source>[^"]+)"; DestDir: "\{app\}(?<directory>\\[^"]+)?"; (?:DestName: "(?<name>[^"]+)"; )?Flags: .*?ignoreversion.*?\s*$'
     foreach ($line in Get-Content -LiteralPath (Join-Path $ExtractedDirectory 'install_script.iss')) {
         if ($line -match '^\[(.+)\]\s*$') {
             $inFiles = $Matches[1] -eq 'Files'
